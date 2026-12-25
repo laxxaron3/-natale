@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un regalo per te 🎁</title>
+<meta property="og:title" content="Un regalo per te 🎁">
+<meta property="og:description" content="Inserisci la chiave e scopri la sorpresa!">
+<style>
+body{margin:0;font-family:Arial;text-align:center;background:#0b2a4a;color:white;overflow-x:hidden;padding:20px}
+#box{margin-top:18vh}
+#msg{display:none;margin-top:18vh}
+h1{font-size:40px;color:#ffd700}
+p{font-size:21px;line-height:1.5}
+input{font-size:24px;padding:13px;border-radius:20px;border:0;text-align:center;width:80%;max-width:300px;letter-spacing:4px}
+button{font-size:20px;padding:14px 24px;border:0;border-radius:30px;background:#c0392b;color:white;margin-top:12px}
+#errore{color:#ffb3b3;min-height:28px}
+#gift{font-size:90px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.12) rotate(-4deg)}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.snow{position:fixed;top:-20px;color:white;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+#audioBtn{position:fixed;top:10px;right:10px;font-size:18px;padding:6px 10px;margin:0;background:transparent;display:none}
+</style>
+</head>
+<body>
+<button id="audioBtn">🔊</button>
+<div id="box">
+<div id="gift">🎁</div>
+<p><b>Ciao, c'è un regalo per te!</b><br>Inserisci la 🔑 per 🔓 il tuo regalo</p>
+<input id="chiave" placeholder="••••" inputmode="numeric" maxlength="4" autocomplete="off">
+<p>Ultime 4 cifre del tuo numero</p>
+<p id="errore"></p>
+<button id="btn" disabled style="opacity:.4">🔓 Sblocca il regalo</button>
+</div>
+<div id="msg">
+<div style="font-size:75px">🎅🦌🛷</div>
+<h1 id="titolo">Buon Natale!</h1>
+<p id="testo"></p>
+<button id="ricambia">Ricambia gli auguri ❤️</button>
+</div>
+<script>
+const SALE="nat26";
+const NUMERO_TUO="393931743987";
+const MSG_GENERALE="Che la magia del Natale porti gioia, salute e serenità a te e alla tua famiglia. ✨";
+const lista={
+"12c0ee8d6b567b8e":["Antonio",""],
+"eabdf19f0d57681":["Daniela",""],
+"d6dcf2e6ca7cd67a":["Giusi",""],
+"586728fed264b4d4":["Rita",""],
+"41fa103322ed4a7e":["Tomas",""],
+"641a9f086d4af4e8":["Vincenzo",""],
+"8421bbf0947367c2":["Francesco",""],
+"971d4ecc403ceb82":["Elena",""],
+"63c6fa43a4870b1":["Alessandro",""],
+"d859a0209f6a57f8":["Arianna",""],
+"bf6ce77e21f6efa8":["Davide",""],
+"f2b10d5e3f107055":["Fabiola",""],
+"ec6804be77eadd05":["Giorgia",""],
+"9c32d2a920293aa":["Jessica",""],
+"255f595779478822":["Luca",""],
+"e1d393ba7553f28a":["Marina",""],
+"fccc905b955c8c45":["Massimo",""],
+"5f5daf854cdd9bbb":["Mirko",""],
+"68fd1e271799a6fa":["Valentino",""]
+};
+const $=id=>document.getElementById(id);
+let nomeTrovato="",musica=null,musicaOn=true;
+function H(s){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}
+h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);
+h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);
+return (h2>>>0).toString(16)+(h1>>>0).toString(16);}
+$("chiave").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"");const ok=e.target.value.length==4;$("btn").disabled=!ok;$("btn").style.opacity=ok?1:.4;$("errore").textContent="";});
+$("chiave").addEventListener("keydown",e=>{if(e.key==="Enter"&&!$("btn").disabled)apri();});
+$("btn").onclick=apri;
+function apri(){
+const voce=lista[H(SALE+$("chiave").value.trim())];
+if(!voce){$("errore").textContent="🔒 Chiave sbagliata, riprova";$("chiave").classList.remove("shake");void $("chiave").offsetWidth;$("chiave").classList.add("shake");return;}
+nomeTrovato=voce[0];
+$("titolo").textContent="Buon Natale "+voce[0]+"! 🎄";
+$("box").style.display="none";$("msg").style.display="block";$("audioBtn").style.display="block";
+scrivi(voce[1]||MSG_GENERALE);pioggia("❄",70,12,32,3,8);pioggia("🎉",25,16,26,3,6);avviaMusica();}
+function scrivi(t){const c=Array.from(t);let i=0;$("testo").textContent="";const iv=setInterval(()=>{$("testo").textContent=c.slice(0,++i).join("");if(i>=c.length)clearInterval(iv);},45);}
+function pioggia(sim,n,min,max,dmin,dmax){for(let i=0;i<n;i++){const s=document.createElement("div");s.className="snow";s.textContent=sim;s.style.left=Math.random()*100+"vw";s.style.fontSize=(min+Math.random()*(max-min))+"px";s.style.animationDuration=(dmin+Math.random()*(dmax-dmin))+"s";s.style.animationDelay=Math.random()*3+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),13000);}}
+const N={C:261.63,D:293.66,E:329.63,F:349.23,G:392};
+const melodia=[["E",1],["E",1],["E",2],["E",1],["E",1],["E",2],["E",1],["G",1],["C",1.5],["D",.5],["E",4],["F",1],["F",1],["F",1.5],["F",.5],["F",1],["E",1],["E",1],["E",.5],["E",.5],["E",1],["D",1],["D",1],["E",1],["D",2],["G",2]];
+function creaMusica(){const sr=22050,beat=.32,durata=melodia.reduce((s,x)=>s+x[1]*beat,0)+1.2,n=Math.ceil(durata*sr),v=new DataView(new ArrayBuffer(44+n*2));
+const txt=(p,t)=>{for(let i=0;i<t.length;i++)v.setUint8(p+i,t.charCodeAt(i));};
+txt(0,"RIFF");v.setUint32(4,36+n*2,true);txt(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);txt(36,"data");v.setUint32(40,n*2,true);
+let t=0;melodia.forEach(([nome,b])=>{const d=b*beat*.9,inizio=Math.round(t*sr);for(let i=0;i<d*sr;i++){const x=i/sr,env=x<.03?x/.03:Math.pow(.01,(x-.03)/(d-.03)),onda=2/Math.PI*Math.asin(Math.sin(2*Math.PI*N[nome]*x));v.setInt16(44+(inizio+i)*2,onda*env*.8*32767,true);}t+=b*beat;});
+return URL.createObjectURL(new Blob([v.buffer],{type:"audio/wav"}));}
+function avviaMusica(){try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
+if(!musica){musica=new Audio(creaMusica());musica.loop=true;}suonaOra();}
+function suonaOra(){if(musica&&musicaOn)musica.play().catch(()=>document.addEventListener("click",suonaOra,{once:true}));}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)suonaOra();});
+$("audioBtn").onclick=()=>{musicaOn=!musicaOn;$("audioBtn").textContent=musicaOn?"🔊":"🔇";musica.muted=!musicaOn;suonaOra();};
+$("ricambia").onclick=()=>{const m=encodeURIComponent("🎄 Buon Natale anche a te! Il regalo l'ho aperto, grazie! ❤️ ("+nomeTrovato+")");location.href="https://wa.me/"+NUMERO_TUO+"?text="+m;};
+</script>
+</body>
+</html>
