@@ -84,25 +84,10 @@ if(cad){cad.x+=cad.vx;cad.y+=cad.vy;cad.vita-=.016;const gr=g.createLinearGradie
 setInterval(()=>{if($("box").style.display=="none")return;const d=document.createElement("div");d.className="scintilla";d.textContent=["✨","⭐","🥂","🍾"][Math.random()*4|0];d.style.left=Math.random()*100+"vw";d.style.top="105vh";d.style.fontSize=(13+Math.random()*20)+"px";d.style.opacity=.55+Math.random()*.45;d.style.animationDuration=(5+Math.random()*5)+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),10500);},650);
 $("gift").onclick=()=>{suonoCalici();for(let i=0;i<14;i++)setTimeout(()=>{const d=document.createElement("div");d.className="scintilla";d.textContent="✨";d.style.left=(38+Math.random()*24)+"vw";d.style.top=(22+Math.random()*10)+"vh";d.style.fontSize=(16+Math.random()*22)+"px";d.style.animationDuration=(2.4+Math.random()*2)+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),5000);},i*60);};})();
 
-function creaSuonoBottiglia(){const sr=22050,n=Math.ceil(3.4*sr),mix=new Float32Array(n);
-function agg(t0,dur,fn){const s0=Math.round(t0*sr),len=Math.round(dur*sr);for(let i=0;i<len&&s0+i<n;i++)mix[s0+i]+=fn(i/sr);}
-for(let k=0;k<7;k++){const f=1800+Math.random()*900;agg(.08+k*.12,.14,t=>Math.sin(2*Math.PI*f*t)*Math.exp(-t*30)*.35);}
-agg(.9,.28,t=>Math.sin(2*Math.PI*(500*Math.exp(-t*9)+80)*t)*Math.exp(-t*16)*1.2);
-let lp=0;agg(.9,.3,t=>{lp+=(Math.random()*2-1-lp)*.4;return lp*Math.exp(-t*14)*1.4;});
-for(let k=0;k<90;k++){const t0=1+Math.random()*1.7,f=1100+Math.random()*1800;agg(t0,.07,t=>Math.sin(2*Math.PI*f*t)*Math.exp(-t*60)*.22);}
-[392,523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>{agg(1.05+i*.14,1.1,t=>(Math.sin(2*Math.PI*f*t)+.5*Math.sin(4*Math.PI*f*t))*Math.exp(-t*2.6)*.42);agg(1.05+i*.14,1.1,t=>Math.sin(Math.PI*f*t)*Math.exp(-t*2.6)*.3);});
-[523.25,659.25,783.99,1046.5].forEach(f=>agg(1.95,1.4,t=>Math.sin(2*Math.PI*f*t)*Math.exp(-t*2.2)*.3));
-[2637,3520,4186].forEach((f,i)=>agg(2.15+i*.08,.8,t=>Math.sin(2*Math.PI*f*t)*Math.exp(-t*5)*.32));
-let picco=0;for(let i=0;i<n;i++)picco=Math.max(picco,Math.abs(mix[i]));const scala=.96/Math.max(picco,.001),v=new DataView(new ArrayBuffer(44+n*2));
-const txt=(p,x)=>{for(let i=0;i<x.length;i++)v.setUint8(p+i,x.charCodeAt(i));};
-txt(0,"RIFF");v.setUint32(4,36+n*2,true);txt(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);txt(36,"data");v.setUint32(40,n*2,true);
-for(let i=0;i<n;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,mix[i]*scala))*32767,true);
-return URL.createObjectURL(new Blob([v.buffer],{type:"audio/wav"}));}
-let audioBottiglia=null;try{audioBottiglia=new Audio(creaSuonoBottiglia());audioBottiglia.preload="auto";}catch(e){}
 let stappata=false;
-function animaBottiglia(){if(stappata)return;stappata=true;introSuonato=true;if(navigator.vibrate)navigator.vibrate([60,40,60]);const ov=$("overlay");ov.classList.add("stappa");
+function animaBottiglia(){if(stappata)return;stappata=true;const ov=$("overlay");ov.classList.add("stappa");
 try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
-if(audioBottiglia){audioBottiglia.currentTime=0;const pr=audioBottiglia.play();if(pr)pr.catch(()=>{});}
+suonoInizio();
 setTimeout(()=>{for(let i=0;i<70;i++){const d=document.createElement("div");d.className="goccia";const sz=4+Math.random()*13;d.style.width=d.style.height=sz+"px";d.style.left="50vw";d.style.top="22vh";document.body.appendChild(d);const dx=(Math.random()-.5)*innerWidth*.85,dy=-(innerHeight*(.18+Math.random()*.3));try{d.animate([{transform:"translate(0,0)",opacity:1},{transform:"translate("+(dx*.6)+"px,"+dy+"px)",opacity:1,offset:.45},{transform:"translate("+dx+"px,"+(dy+innerHeight*.55)+"px)",opacity:0}],{duration:1100+Math.random()*700,easing:"ease-out"}).onfinish=()=>d.remove();}catch(e){setTimeout(()=>d.remove(),1500);}}},900);
 setTimeout(()=>ov.classList.add("via"),2500);setTimeout(()=>ov.style.display="none",3300);}
 document.addEventListener("DOMContentLoaded",()=>{const ov=$("overlay");if(ov){ov.addEventListener("click",animaBottiglia);ov.addEventListener("touchend",animaBottiglia);}});
