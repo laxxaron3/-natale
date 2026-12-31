@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Un regalo per te 🎁</title>
-<meta property="og:title" content="Un regalo per te 🎁">
+<title>Un augurio per il 2027 🥂</title>
+<meta property="og:title" content="Un augurio per il 2027 🥂">
 <meta property="og:description" content="Inserisci la chiave e scopri la sorpresa!">
 <style>
-body{margin:0;font-family:Arial;text-align:center;background:#0b2a4a;color:white;overflow-x:hidden;padding:20px}
+body{margin:0;font-family:Arial;text-align:center;background:#0a0a2a;color:white;overflow-x:hidden;padding:20px}
 #box{margin-top:18vh}
 #msg{display:none;margin-top:18vh}
 h1{font-size:40px;color:#ffd700}
@@ -27,23 +27,23 @@ button{font-size:20px;padding:14px 24px;border:0;border-radius:30px;background:#
 <body>
 <button id="audioBtn">🔊</button>
 <div id="box">
-<div id="gift">🎁</div>
-<p><b>Ciao, c'è un regalo per te!</b><br>Inserisci la 🔑 per 🔓 il tuo regalo</p>
+<div id="gift">🥂</div>
+<p><b>Ciao, c'è un augurio per te!</b><br>Inserisci la 🔑 per 🔓 il tuo augurio</p>
 <input id="chiave" placeholder="••••" inputmode="numeric" maxlength="4" autocomplete="off">
 <p>Ultime 4 cifre del tuo numero</p>
 <p id="errore"></p>
-<button id="btn" disabled style="opacity:.4">🔓 Sblocca il regalo</button>
+<button id="btn" disabled style="opacity:.4">🔓 Apri il tuo augurio</button>
 </div>
 <div id="msg">
-<div style="font-size:75px">🎅🦌🛷</div>
-<h1 id="titolo">Buon Natale!</h1>
+<div style="font-size:75px">🎆🍾🥂</div>
+<h1 id="titolo">Buon 2027!</h1>
 <p id="testo"></p>
 <button id="ricambia">Ricambia gli auguri ❤️</button>
 </div>
 <script>
 const SALE="nat26";
 const NUMERO_TUO="393931743987";
-const MSG_GENERALE="Che la magia del Natale porti gioia, salute e serenità a te e alla tua famiglia. ✨";
+const MSG_GENERALE="Che il nuovo anno porti salute, serenità e tanti momenti felici a te e alla tua famiglia. ✨";
 const lista={
 "12c0ee8d6b567b8e":["Antonio",""],
 "eabdf19f0d57681":["Daniela",""],
@@ -78,14 +78,14 @@ function apri(){
 const voce=lista[H(SALE+$("chiave").value.trim())];
 if(!voce){$("errore").textContent="🔒 Chiave sbagliata, riprova";$("chiave").classList.remove("shake");void $("chiave").offsetWidth;$("chiave").classList.add("shake");return;}
 nomeTrovato=voce[0];
-$("titolo").textContent="Buon Natale "+voce[0]+"! 🎄";
+$("titolo").textContent="Buon 2027 "+voce[0]+"! 🎆";
 $("box").style.display="none";$("msg").style.display="block";$("audioBtn").style.display="block";
-scrivi(voce[1]||MSG_GENERALE);pioggia("❄",70,12,32,3,8);pioggia("🎉",25,16,26,3,6);avviaMusica();}
+scrivi(voce[1]||MSG_GENERALE);pioggia("✨",60,12,30,3,8);pioggia("🎉",25,16,26,3,6);pioggia("🎆",15,20,34,4,7);avviaMusica();}
 function scrivi(t){const c=Array.from(t);let i=0;$("testo").textContent="";const iv=setInterval(()=>{$("testo").textContent=c.slice(0,++i).join("");if(i>=c.length)clearInterval(iv);},45);}
 function pioggia(sim,n,min,max,dmin,dmax){for(let i=0;i<n;i++){const s=document.createElement("div");s.className="snow";s.textContent=sim;s.style.left=Math.random()*100+"vw";s.style.fontSize=(min+Math.random()*(max-min))+"px";s.style.animationDuration=(dmin+Math.random()*(dmax-dmin))+"s";s.style.animationDelay=Math.random()*3+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),13000);}}
-const N={C:261.63,D:293.66,E:329.63,F:349.23,G:392};
-const melodia=[["E",1],["E",1],["E",2],["E",1],["E",1],["E",2],["E",1],["G",1],["C",1.5],["D",.5],["E",4],["F",1],["F",1],["F",1.5],["F",.5],["F",1],["E",1],["E",1],["E",.5],["E",.5],["E",1],["D",1],["D",1],["E",1],["D",2],["G",2]];
-function creaMusica(){const sr=22050,beat=.32,durata=melodia.reduce((s,x)=>s+x[1]*beat,0)+1.2,n=Math.ceil(durata*sr),v=new DataView(new ArrayBuffer(44+n*2));
+const N={g:196,a:220,C:261.63,D:293.66,E:329.63,G:392,A:440};
+const melodia=[["g",1],["C",1.5],["C",.5],["C",1],["E",1],["D",1.5],["C",.5],["D",1],["E",1],["C",1.5],["C",.5],["E",1],["G",1],["A",3],["A",1],["G",1.5],["E",.5],["E",1],["C",1],["D",1.5],["C",.5],["D",1],["E",1],["C",1.5],["a",.5],["a",1],["g",1],["C",4]];
+function creaMusica(){const sr=22050,beat=.42,durata=melodia.reduce((s,x)=>s+x[1]*beat,0)+1.2,n=Math.ceil(durata*sr),v=new DataView(new ArrayBuffer(44+n*2));
 const txt=(p,t)=>{for(let i=0;i<t.length;i++)v.setUint8(p+i,t.charCodeAt(i));};
 txt(0,"RIFF");v.setUint32(4,36+n*2,true);txt(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);txt(36,"data");v.setUint32(40,n*2,true);
 let t=0;melodia.forEach(([nome,b])=>{const d=b*beat*.9,inizio=Math.round(t*sr);for(let i=0;i<d*sr;i++){const x=i/sr,env=x<.03?x/.03:Math.pow(.01,(x-.03)/(d-.03)),onda=2/Math.PI*Math.asin(Math.sin(2*Math.PI*N[nome]*x));v.setInt16(44+(inizio+i)*2,onda*env*.8*32767,true);}t+=b*beat;});
@@ -95,7 +95,7 @@ if(!musica){musica=new Audio(creaMusica());musica.loop=true;}suonaOra();}
 function suonaOra(){if(musica&&musicaOn)musica.play().catch(()=>document.addEventListener("click",suonaOra,{once:true}));}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)suonaOra();});
 $("audioBtn").onclick=()=>{musicaOn=!musicaOn;$("audioBtn").textContent=musicaOn?"🔊":"🔇";musica.muted=!musicaOn;suonaOra();};
-$("ricambia").onclick=()=>{const m=encodeURIComponent("🎄 Buon Natale anche a te! Il regalo l'ho aperto, grazie! ❤️ ("+nomeTrovato+")");location.href="https://wa.me/"+NUMERO_TUO+"?text="+m;};
+$("ricambia").onclick=()=>{const m=encodeURIComponent("🥂 Buon 2027 anche a te! Ho aperto il tuo augurio, grazie! ❤️ ("+nomeTrovato+")");location.href="https://wa.me/"+NUMERO_TUO+"?text="+m;};
 </script>
 </body>
 </html>
