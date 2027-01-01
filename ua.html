@@ -61,6 +61,7 @@ input::placeholder{letter-spacing:1px;font-size:21px;color:#8a7a3a}
 <p id="errore"></p>
 <button id="btn" disabled style="opacity:.4">🥂 За тебе!</button>
 </div>
+<div style="position:fixed;left:0;right:0;bottom:4px;z-index:9;font-size:11px;opacity:.6;pointer-events:none">ℹ️ Відправник бачить, коли цю сторінку відкрито.</div>
 <div id="msg">
 <h1 id="titolo">🥂 З Новим 2027 роком!</h1>
 <p id="testo"></p>
@@ -74,6 +75,9 @@ const lista={
 "c696dde6942979d7":["Anastacia",""]
 };
 const $=id=>document.getElementById(id);
+// registro aperture su Modulo Google (le risposte le vede solo il proprietario)
+const VISITA=Math.random().toString(36).slice(2,6);
+function registra(evento){try{fetch("https://docs.google.com/forms/d/e/1FAIpQLSditkFUoh0nbsg61IlFgZZv47YfRZLoqSd9zngNiyF0m2-K7w/formResponse",{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams({"entry.1722933866":"#"+VISITA+" (UA) "+evento})}).catch(()=>{});}catch(e){}}
 
 (function(){const c=$("stelle"),g=c.getContext("2d");let W,H;const rz=()=>{W=c.width=innerWidth;H=c.height=innerHeight;};rz();addEventListener("resize",rz);
 const st=Array.from({length:170},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.7+.3,f:Math.random()*6.28,v:.004+Math.random()*.012}));let cad=null;
@@ -85,7 +89,7 @@ setInterval(()=>{if($("box").style.display=="none")return;const d=document.creat
 $("gift").onclick=()=>{suonoCalici();for(let i=0;i<14;i++)setTimeout(()=>{const d=document.createElement("div");d.className="scintilla";d.textContent="✨";d.style.left=(38+Math.random()*24)+"vw";d.style.top=(22+Math.random()*10)+"vh";d.style.fontSize=(16+Math.random()*22)+"px";d.style.animationDuration=(2.4+Math.random()*2)+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),5000);},i*60);};})();
 
 let stappata=false;
-function animaBottiglia(){if(stappata)return;stappata=true;const ov=$("overlay");ov.classList.add("stappa");
+function animaBottiglia(){if(stappata)return;stappata=true;registra("Bottiglia stappata");const ov=$("overlay");ov.classList.add("stappa");
 try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
 suonoInizio();jingleTimer=setTimeout(avviaJingle,2600);
 setTimeout(()=>{for(let i=0;i<70;i++){const d=document.createElement("div");d.className="goccia";const sz=4+Math.random()*13;d.style.width=d.style.height=sz+"px";d.style.left="50vw";d.style.top="22vh";document.body.appendChild(d);const dx=(Math.random()-.5)*innerWidth*.85,dy=-(innerHeight*(.18+Math.random()*.3));try{d.animate([{transform:"translate(0,0)",opacity:1},{transform:"translate("+(dx*.6)+"px,"+dy+"px)",opacity:1,offset:.45},{transform:"translate("+dx+"px,"+(dy+innerHeight*.55)+"px)",opacity:0}],{duration:1100+Math.random()*700,easing:"ease-out"}).onfinish=()=>d.remove();}catch(e){setTimeout(()=>d.remove(),1500);}}},900);
@@ -199,7 +203,7 @@ function avviaFuochi(){
  // tocco/click = lancia un fuoco dove tocchi
  addEventListener("pointerdown",e=>{if($("msg").style.display=="block")lancia(e.clientX);});
 }
-function apri(){if(inEsplosione)return;const voce=lista[H(SALE+$("chiave").value.trim())];if(!voce){esplodi();return;}nomeTrovato=voce[0];fermaJingle();audioFuochi();$("tocca").style.display="none";$("box").style.display="none";$("msg").style.display="block";$("audioBtn").style.display="block";avviaFuochi();avviaMusica();setTimeout(()=>{$("msg").classList.add("mostra");scrivi(voce[1]||MSG_GENERALE);},3400);}
+function apri(){if(inEsplosione)return;const voce=lista[H(SALE+$("chiave").value.trim())];if(!voce){esplodi();return;}nomeTrovato=voce[0];registra("Auguri aperti: "+nomeTrovato);fermaJingle();audioFuochi();$("tocca").style.display="none";$("box").style.display="none";$("msg").style.display="block";$("audioBtn").style.display="block";avviaFuochi();avviaMusica();setTimeout(()=>{$("msg").classList.add("mostra");scrivi(voce[1]||MSG_GENERALE);},3400);}
 function scrivi(t){const c=Array.from(t);let i=0;$("testo").textContent="";const iv=setInterval(()=>{$("testo").textContent=c.slice(0,++i).join("");if(i>=c.length)clearInterval(iv);},45);}
 function creaMusica(){const sr=22050,beat=60/142,n=Math.ceil(8*4*beat*sr),mix=new Float32Array(n),freq=m=>440*Math.pow(2,(m-69)/12);
 function agg(i0,dur,fn){const s0=Math.round(i0*sr),len=Math.round(dur*sr);for(let i=0;i<len&&s0+i<n;i++)mix[s0+i]+=fn(i/sr);}
@@ -222,7 +226,7 @@ function avviaMusica(){try{if(navigator.audioSession)navigator.audioSession.type
 function suonaOra(){if(musica&&musicaOn)musica.play().catch(()=>document.addEventListener("click",suonaOra,{once:true}));}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)suonaOra();});
 $("audioBtn").onclick=()=>{musicaOn=!musicaOn;$("audioBtn").textContent=musicaOn?"🔊":"🔇";musica.muted=!musicaOn;suonaOra();};
-$("ricambia").onclick=()=>{const m=encodeURIComponent("🥂 І тебе з Новим 2027 роком! Я відкрила твоє привітання, дякую! ❤️ ("+nomeTrovato+")");const url="https://t.me/+"+NUMERO_TUO+"?text="+m;const w=window.open(url,"_blank");if(!w)location.href=url;};
+$("ricambia").onclick=()=>{registra("Ha toccato Ricambia: "+nomeTrovato);const m=encodeURIComponent("🥂 І тебе з Новим 2027 роком! Я відкрила твоє привітання, дякую! ❤️ ("+nomeTrovato+")");const url="https://t.me/+"+NUMERO_TUO+"?text="+m;const w=window.open(url,"_blank");if(!w)location.href=url;};
 </script>
 </body>
 </html>
